@@ -33,7 +33,7 @@ Each experiment has a direct link, such as `#e13`. The figure and data table for
 
 Experiments E1–E15 use `These people are talking to each other.` except the explicit E14/E15 instruction variants. Their exact prompts are shown with the videos. Video comparisons support shared playback, seeking, speed, and one audio source.
 
-E16 preserves the three supplied MP4 files without re-encoding or retiming. Shared playback covers their common first 9.64 seconds at the original speed; each Open link plays the full original video. The prompts and random seeds for these supplied outputs are not specified on the page.
+E16 trims all three videos and their audio to the common first 9.625 seconds. Each video contains exactly 231 frames at 24 fps, preserving its original playback speed and resolution. MultiTalk is resampled from 25 to 24 fps; AnyTalker and Playmate2 retain their original 24 fps. The Open links and shared player use the same aligned clips. The prompts and random seeds for these supplied outputs are not specified on the page.
 
 The `data/` directory contains displayed results and CSV tables. All media are local under `assets/`; no analytics or third-party embeds are used.
 

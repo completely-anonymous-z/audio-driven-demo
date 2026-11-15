@@ -551,5 +551,33 @@
         }
       ]
     }
+  ],
+  "comparisons": [
+    {
+      "id": "e16",
+      "code": "E16",
+      "title": "AnyTalker vs. MultiTalk and Playmate2",
+      "description": "Compare both participants’ gaze and head turns, especially at 2–4 s. Play together shows the shared 0–9.64 s interval; Open shows each complete video.",
+      "videos": [
+        {
+          "label": "AnyTalker (Ours)",
+          "src": "assets/videos/e16-anytalker.mp4",
+          "poster": "assets/posters/e16-anytalker.jpg",
+          "duration": 10.541666666666666
+        },
+        {
+          "label": "MultiTalk",
+          "src": "assets/videos/e16-multitalk.mp4",
+          "poster": "assets/posters/e16-multitalk.jpg",
+          "duration": 9.64
+        },
+        {
+          "label": "Playmate2",
+          "src": "assets/videos/e16-playmate2.mp4",
+          "poster": "assets/posters/e16-playmate2.jpg",
+          "duration": 10.583333333333334
+        }
+      ]
+    }
   ]
 }

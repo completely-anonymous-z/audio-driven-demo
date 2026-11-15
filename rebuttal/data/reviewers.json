@@ -196,10 +196,11 @@
         {
           "key": "W2",
           "anchor": "q7Va-W2",
-          "title": "Metric and human agreement",
+          "title": "Visual comparison and human agreement",
           "comment": "The proposed method quantifies listener motion, but its validity as a measure of natural interactivity is not sufficiently established. I personally feel the resulting video is very unnatural (i.e., gaze directions & facial expressions). This metric should be validated against blinded human ratings.",
-          "intro": "E10 reports agreement with human preferences; E12/E13 and E1 provide video examples.",
+          "intro": "E16 compares AnyTalker, MultiTalk, and Playmate2 on one conversation. E10 reports agreement with human preferences; E12/E13 and E1 provide further video examples.",
           "evidence": [
+            "e16",
             "e10",
             "e12",
             "e13",

@@ -232,7 +232,8 @@ const evidenceLabels = {
   e5:['E5','Components'], e6:['E6','Training data'], e7:['E7','Data scale'],
   e8:['E8','Learning curves'], e9:['E9','Confidence intervals'], e10:['E10','Human agreement'],
   e11:['E11','Listener orientation'], e12:['E12','Listening gaze'], e13:['E13','Speaker change'],
-  e14:['E14','Text comparison 1'], e15:['E15','Text comparison 2']
+  e14:['E14','Text comparison 1'], e15:['E15','Text comparison 2'],
+  e16:['E16','Method comparison']
 };
 
 function normalizeEvidence(id) {
@@ -247,12 +248,15 @@ function getEvidence(id) {
   const player = new ComparisonPlayer(group, $('#evidence-store'));
   const isText = experimentData.text.some(item => item.id === id);
   const isClip = experimentData.groupClips.some(item => item.id === id);
+  const isComparison = experimentData.comparisons.some(item => item.id === id);
   const conditions = document.createElement('div');
   conditions.className = 'video-conditions';
-  conditions.innerHTML = `<span>Ours-14B</span><span>Seed ${isClip ? '45' : '44'}</span><span>${isText ? 'Only the instruction changes' : isClip ? 'Matched ground-truth interval' : 'One audio track changed'}</span>`;
+  conditions.innerHTML = isComparison
+    ? `<span>2 people</span><span>${group.videos.length} methods</span><span>Original playback speed</span>`
+    : `<span>Ours-14B</span><span>Seed ${isClip ? '45' : '44'}</span><span>${isText ? 'Only the instruction changes' : isClip ? 'Matched ground-truth interval' : 'One audio track changed'}</span>`;
   const heading = $('.video-group-heading', player.root);
   heading.append(conditions);
-  if (!isText) {
+  if (!isText && !isComparison) {
     const prompt = document.createElement('p');
     prompt.className = 'prompt-note';
     prompt.textContent = `Fixed prompt: “${experimentData.genericPrompt}”`;
@@ -274,7 +278,7 @@ function getQuestion(anchor) {
 function defaultQuestionForEvidence(id) {
   if (/^(e11|e12|e13)$/.test(id)) return 'BdXy-Q4';
   if (/^e[1-4]$/.test(id)) return '9eqr-Q1';
-  return {e5:'9eqr-Q2', e6:'BdXy-Q3', e7:'9eqr-Q4', e8:'9eqr-Q4', e9:'9eqr-Q3', e10:'q7Va-W2', e14:'BdXy-Q2', e15:'BdXy-Q2'}[id];
+  return {e5:'9eqr-Q2', e6:'BdXy-Q3', e7:'9eqr-Q4', e8:'9eqr-Q4', e9:'9eqr-Q3', e10:'q7Va-W2', e14:'BdXy-Q2', e15:'BdXy-Q2', e16:'q7Va-W2'}[id];
 }
 
 function resolveRoute() {
@@ -408,7 +412,7 @@ function bindKeyboardTabs(selector) {
 
 async function initialize() {
   try {
-    const responses = await Promise.all([fetch('data/experiments.json?v=reviewer-update-6'), fetch('data/reviewers.json?v=reviewer-update-6')]);
+    const responses = await Promise.all([fetch('data/experiments.json?v=reviewer-update-7'), fetch('data/reviewers.json?v=reviewer-update-7')]);
     if (responses.some(response => !response.ok)) throw new Error('Supplement data unavailable');
     [experimentData, reviewData] = await Promise.all(responses.map(response => response.json()));
     const data = experimentData;
@@ -425,7 +429,7 @@ async function initialize() {
     renderTable('agreement-table', ['People','Human votes','Agreement accuracy (%) ↑'], data.agreement,
       {name:'Table E10: agreement with human preferences'});
     $$('#evidence-store [data-evidence]').forEach(node => evidenceCache.set(node.dataset.evidence, {node}));
-    [...data.audio,...data.groupClips,...data.text].forEach(group => videoIndex.set(group.id, group));
+    [...data.audio,...data.groupClips,...data.text,...data.comparisons].forEach(group => videoIndex.set(group.id, group));
     $$('.table-filter').forEach(filter => filter.addEventListener('click', event => {
       const button = event.target.closest('button[data-people]');
       if (!button) return;

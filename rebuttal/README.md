@@ -8,7 +8,8 @@ Serve this directory through an HTTP server with byte-range support for video se
 
 - `#9eqr-W1`, `#BdXy-Q2`, and `#q7Va-W2` open individual review comments.
 - `#BdXy-Q2/e14` opens a specific experiment within that review comment.
-- Existing `#e1` through `#e15` links remain valid and select the corresponding reviewer and question. `#e8-data` opens the curve's numerical table.
+- Existing `#e1` through `#e16` links select the corresponding reviewer and question. `#e8-data` opens the curve's numerical table.
+- `#q7Va-W2/e16` opens the AnyTalker / MultiTalk / Playmate2 qualitative comparison directly.
 - `data/reviewers.json` contains 18 original comments with experimental evidence: 7 for 9eqr, 7 for BdXy, and 4 for q7Va. Text-only replies and comments awaiting evidence are omitted from the website; original W/Q numbers are retained. `data/experiments.json` remains the single source of quantitative values and video metadata.
 - Evidence nodes are cached and moved into the active view. Switching questions or evidence pauses playback. Video players are created when needed; media files are not duplicated.
 - Reviewer and evidence tabs support Left/Right arrow keys and Home/End. Question links support browser history and direct sharing.
@@ -26,10 +27,13 @@ Serve this directory through an HTTP server with byte-range support for video se
 | E10 | Metric agreement with human preference votes |
 | E11–E13 | Group-conversation clips with ground truth |
 | E14–E15 | Baseline versus one gaze instruction: toward the speaker / toward the camera |
+| E16 | AnyTalker, MultiTalk, and Playmate2 on one two-person conversation |
 
 Each experiment has a direct link, such as `#e13`. The figure and data table for E8 share the experiment number; `#e8-data` opens the underlying values.
 
-All experiments use `These people are talking to each other.` except the explicit E14/E15 instruction variants. Their exact prompts are shown with the videos. Video comparisons support shared playback, seeking, speed, and one audio source.
+Experiments E1–E15 use `These people are talking to each other.` except the explicit E14/E15 instruction variants. Their exact prompts are shown with the videos. Video comparisons support shared playback, seeking, speed, and one audio source.
+
+E16 preserves the three supplied MP4 files without re-encoding or retiming. Shared playback covers their common first 9.64 seconds at the original speed; each Open link plays the full original video. The prompts and random seeds for these supplied outputs are not specified on the page.
 
 The `data/` directory contains displayed results and CSV tables. All media are local under `assets/`; no analytics or third-party embeds are used.
 
